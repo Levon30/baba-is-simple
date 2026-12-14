@@ -1,0 +1,80 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{csquotes}
+\usetikzlibrary{automata, positioning, arrows.meta, calc}
+
+\newcommand{\circled}[2][draw]{\tikz[baseline=(n.base)]{\node[#1, circle, inner sep=2pt, scale=0.8] (n) {#2};}}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    shorten >=1pt,
+    x=4cm, y=4cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=8mm}]
+
+    \node[draw=none] (start) at (3, 5.3) {$\mathrm{start}$};
+	\node[state] (0) at (3, 5) {$0$};
+	\node[state] (1) at (2, 4) {$1$};
+	\node[state] (2) at (1, 4) {$2$};
+	\node[state] (3) at (3, 3) {$3$};
+	\node[state] (4) at (2, 3) {$4$};
+    \node[state] (5) at (4, 3) {$5$};
+    \node[state] (6) at (5, 3) {$6$};
+    \node[state] (7) at (5, 4) {$7$};
+    \node[state] (8) at (4, 2) {$8$};
+    \node[state, accepting] (9) at (4, 1) {$9$};
+    \node[state] (10) at (3, 1) {$10$};
+
+	\path[->, thick]
+    (start) edge (0)
+    (0) edge  node[sloped] {Prefix} (1)
+    (0) edge                node[swap] {Noun} (3)
+
+    (1) edge[bend left=45, swap]	node[align=center] {And} (2)
+    (1) edge                node[sloped] {Noun} (3)
+
+    (2) edge[bend left=45, swap]	node {Prefix} (1)
+
+    (3) edge[bend left=45]  node[swap] {And} (4)
+    (3) edge				node {Infix} (5)
+    (3) edge[sloped]		node[align=center] {Verb} (8)
+
+    (4) edge[bend left=45]  node[swap] {Noun} (3)
+
+    (5) edge				node {Target} (6)
+
+    (6) edge[bend right=45, swap]	node {And} (7)
+    (6) edge[sloped]		node[align=center] {Verb} (8)
+
+    (7) edge[bend right=45, swap]	node {Target} (6)
+    (7) edge[bend right=45, sloped]	node {Infix} (5)
+
+    (8) edge                node {Target} (9)
+
+    (9) edge[bend left=45]  node[swap] {And} (10)
+
+    (10) edge[bend left=45] node[swap] {Target} (9)
+    (10) edge[bend left=45] node[sloped] {Verb} (8);
+
+\end{tikzpicture}
+
+\setlength{\tabcolsep}{2pt}
+\begin{tikzpicture}
+    \node[draw] (legend) {
+        \begin{tabular}{cl}
+            $\bullet$ & Every state accepts \enquote{not}s, but the following \\
+            & word must not be a verb or \enquote{and}. \\
+            $\bullet$ & Arrows labelled \enquote{Target} accept text types \\
+            & depending on the previous Infix or Verb used. \\
+            & For instance, \enquote{is} accepts Nouns and Properties, \\
+            & while \enquote{has} only accepts Nouns. \\
+            & \enquote{Feeling} accepts Properties and all other infixes \\
+            & accept only Nouns.
+        \end{tabular}
+    };
+\end{tikzpicture}
+
+\end{document}

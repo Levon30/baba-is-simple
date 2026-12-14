@@ -2,6 +2,9 @@
 !*/
 !*.lua
 
+!diagram/grammar.png
+!diagram/grammar.tex
+
 !.gitignore
 !README.md
 !LICENSE
