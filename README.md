@@ -1,6 +1,5 @@
 # Baba is Simple
 This mod is designed to simplify a few of the lua functions used in the base game.
-Specifically, this
 
 ## Installation
 Download the Lua and lib folder and drop them in your levelpack folder (in Data/Worlds/<world-name>).
